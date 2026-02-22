@@ -177,9 +177,7 @@ The Retirement Health Score is a **0–100 metric** that shows how well-prepared
 | 0–40 | 🔴 Weak | Need to increase contributions urgently |
 
 **How Score is Calculated:**
-```
-Score = (Projected Corpus / Target Corpus) × 80
-```
+  Score = (Projected Corpus / Target Corpus) × 80
 Target = 25× annual expenses, adjusted for years to retirement
 
 **To Improve Your Score:**
