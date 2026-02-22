@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Insights & Recommendations — NPS Saathi</title>
+  <link rel="stylesheet" href="css/themes.css">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <style>
+    .insights-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+    .score-summary {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+    .score-circle {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border: 6px solid;
+      text-align: center;
+    }
+    .score-big {
+      font-size: 2.5rem;
+      font-weight: 800;
+      line-height: 1;
+    }
+    @media (max-width: 640px) {
+      .score-summary { grid-template-columns: 1fr; text-align: center; justify-items: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo">
+      <span class="logo-icon">🏛️</span>
+      <span>NPS <span class="text-teal">Saathi</span></span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="chat.html">Chat</a></li>
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="optimizer.html">Optimizer</a></li>
+      <li><a href="risk.html">Risk Sim</a></li>
+      <li><a href="insights.html">Insights</a></li>
+      <li><a href="settings.html">Settings</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle" title="Toggle theme">🌙</button>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">☰</button>
+    </div>
+  </div>
+</nav>
+
+<div class="page-wrapper">
+  <div class="page-header">
+    <div class="page-container">
+      <span class="page-header-icon">💡</span>
+      <h1>AI Insights & Recommendations</h1>
+      <p id="insightGreeting">Your personalized retirement insights based on your dashboard data</p>
+    </div>
+  </div>
+
+  <div class="page-container narrow">
+    <!-- Motivation Banner -->
+    <div class="card-gradient" style="margin-bottom:2rem;padding:1.25rem;text-align:center;border-radius:var(--radius-lg)">
+      <div style="font-size:1.05rem;font-weight:600;color:var(--text-primary)" id="microMotivation">
+        💡 Loading your personalized insights...
+      </div>
+    </div>
+
+    <!-- Score Summary Card -->
+    <div class="card" style="margin-bottom:2rem">
+      <h3 style="margin-bottom:1.5rem;font-size:1.1rem">📊 Your Retirement Summary</h3>
+      <div class="score-summary">
+        <div class="score-circle" id="scoreCircle" style="border-color:var(--accent-green);color:var(--accent-green)">
+          <span class="score-big" id="insightScore">—</span>
+          <span style="font-size:0.75rem;opacity:0.8">/100</span>
+        </div>
+        <div>
+          <div style="font-size:1.25rem;font-weight:700;margin-bottom:0.25rem" id="insightScoreStatus">—</div>
+          <div class="grid-2" style="gap:1rem;margin-top:1rem">
+            <div>
+              <div style="font-size:0.75rem;color:var(--text-muted)">Projected Corpus</div>
+              <div style="font-size:1.25rem;font-weight:700;color:var(--accent-teal)" id="insightCorpus">—</div>
+            </div>
+            <div>
+              <div style="font-size:0.75rem;color:var(--text-muted)">Monthly Pension</div>
+              <div style="font-size:1.25rem;font-weight:700;color:var(--accent-blue)" id="insightPension">—</div>
+            </div>
+          </div>
+          <div id="shortfallWarning" class="alert alert-warning" style="display:none;margin-top:1rem;padding:0.75rem">
+            <span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Risk Alerts -->
+    <div style="margin-bottom:2rem">
+      <h3 style="margin-bottom:1rem;font-size:1.1rem">🚦 Risk Alerts</h3>
+      <div id="riskAlerts">
+        <div class="alert alert-info">
+          <span class="alert-icon">ℹ️</span>
+          <span>Visit the Dashboard to get your personalized risk alerts.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Insights Container -->
+    <div style="margin-bottom:2rem">
+      <h3 style="margin-bottom:1rem;font-size:1.1rem">💡 Your Personalized Insights</h3>
+      <div class="insights-grid" id="insightsContainer">
+        <!-- Populated by JS -->
+        <div class="card" style="text-align:center;padding:3rem">
+          <div style="font-size:3rem;margin-bottom:1rem">📊</div>
+          <h3>No insights available yet</h3>
+          <p>Please visit the <a href="dashboard.html">Dashboard</a> first to calculate your retirement health score.</p>
+          <a href="dashboard.html" class="btn btn-primary" style="margin-top:1rem">Go to Dashboard →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Improvement Plan -->
+    <div id="planSection" style="display:none;margin-bottom:2rem">
+      <div class="card">
+        <div class="card-header">
+          <h3 style="font-size:1.1rem">🗺️ Your 3-Step Improvement Plan</h3>
+          <span class="badge badge-orange">Action Required</span>
+        </div>
+        <p style="color:var(--text-muted);margin-bottom:1.5rem;font-size:0.9rem">
+          Based on your current retirement score, here's a personalized action plan to get you on track:
+        </p>
+        <div id="improvementPlan"></div>
+      </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="card" style="margin-bottom:2rem">
+      <h3 style="font-size:1rem;margin-bottom:1.25rem">⚡ Quick Actions</h3>
+      <div class="grid-2" style="gap:1rem">
+        <a href="optimizer.html" class="card-flat d-flex align-center gap-2" style="padding:1rem;cursor:pointer;text-decoration:none;border-radius:var(--radius-md);border:1px solid var(--border-color);transition:var(--transition)" onmouseover="this.style.borderColor='var(--accent-teal)'" onmouseout="this.style.borderColor='var(--border-color)'">
+          <span style="font-size:1.5rem">🎯</span>
+          <div>
+            <div style="font-weight:600;font-size:0.9rem;color:var(--text-primary)">Optimize Contributions</div>
+            <div style="font-size:0.78rem;color:var(--text-muted)">Calculate exact monthly savings needed</div>
+          </div>
+        </a>
+        <a href="risk.html" class="card-flat d-flex align-center gap-2" style="padding:1rem;cursor:pointer;text-decoration:none;border-radius:var(--radius-md);border:1px solid var(--border-color);transition:var(--transition)" onmouseover="this.style.borderColor='var(--accent-blue)'" onmouseout="this.style.borderColor='var(--border-color)'">
+          <span style="font-size:1.5rem">⚡</span>
+          <div>
+            <div style="font-weight:600;font-size:0.9rem;color:var(--text-primary)">Simulate Market Risk</div>
+            <div style="font-size:0.78rem;color:var(--text-muted)">Test crash scenarios on your portfolio</div>
+          </div>
+        </a>
+        <a href="chat.html" class="card-flat d-flex align-center gap-2" style="padding:1rem;cursor:pointer;text-decoration:none;border-radius:var(--radius-md);border:1px solid var(--border-color);transition:var(--transition)" onmouseover="this.style.borderColor='var(--accent-teal)'" onmouseout="this.style.borderColor='var(--border-color)'">
+          <span style="font-size:1.5rem">💬</span>
+          <div>
+            <div style="font-weight:600;font-size:0.9rem;color:var(--text-primary)">Ask AI Assistant</div>
+            <div style="font-size:0.78rem;color:var(--text-muted)">Get answers to specific NPS questions</div>
+          </div>
+        </a>
+        <a href="dashboard.html" class="card-flat d-flex align-center gap-2" style="padding:1rem;cursor:pointer;text-decoration:none;border-radius:var(--radius-md);border:1px solid var(--border-color);transition:var(--transition)" onmouseover="this.style.borderColor='var(--accent-blue)'" onmouseout="this.style.borderColor='var(--border-color)'">
+          <span style="font-size:1.5rem">📊</span>
+          <div>
+            <div style="font-weight:600;font-size:0.9rem;color:var(--text-primary)">Update Dashboard</div>
+            <div style="font-size:0.78rem;color:var(--text-muted)">Recalculate with new contributions</div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-logo">🏛️ NPS <span class="text-teal">Saathi</span></div>
+      <p class="footer-copy">© 2026 NPS Saathi · PFRDA Hackathon 2026</p>
+    </div>
+  </footer>
+</div>
+
+<script src="js/utils.js"></script>
+<script src="js/main.js"></script>
+<script src="js/settings.js"></script>
+<script src="js/insights.js"></script>
+</body>
+</html>

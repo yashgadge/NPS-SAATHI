@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NPS Saathi — Your AI Pension Companion</title>
+  <meta name="description" content="NPS Saathi is your AI-powered National Pension System companion. Get personalized pension advice, retirement planning, and contribution optimization.">
+  <link rel="stylesheet" href="css/themes.css">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <style>
+    /* Landing page specific styles */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      align-items: start;
+    }
+    .benefit-item {
+      text-align: center;
+      padding: 1.5rem;
+    }
+    .benefit-icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      display: block;
+    }
+    .stats-bar {
+      background: var(--gradient-primary);
+      padding: 2rem 0;
+    }
+    .stats-bar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      text-align: center;
+    }
+    .stat-bar-item { color: white; }
+    .stat-bar-value {
+      font-size: 2rem;
+      font-weight: 800;
+      display: block;
+    }
+    .stat-bar-label {
+      font-size: 0.85rem;
+      opacity: 0.85;
+    }
+    .how-it-works {
+      background: var(--bg-secondary);
+    }
+    .steps-row {
+      display: flex;
+      gap: 0;
+      position: relative;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .steps-row::before {
+      content: '';
+      position: absolute;
+      top: 28px;
+      left: calc(16.67% + 20px);
+      right: calc(16.67% + 20px);
+      height: 2px;
+      background: var(--gradient-primary);
+      z-index: 0;
+    }
+    .step-col {
+      flex: 1;
+      text-align: center;
+      padding: 0 1rem;
+    }
+    .step-circle {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--gradient-primary);
+      color: white;
+      font-size: 1.4rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1rem;
+      position: relative;
+      z-index: 1;
+      box-shadow: 0 4px 12px rgba(30, 58, 138, 0.3);
+    }
+    @media (max-width: 768px) {
+      .features-grid { grid-template-columns: repeat(2, 1fr); }
+      .benefits-grid { grid-template-columns: 1fr; }
+      .stats-bar-inner { grid-template-columns: repeat(2, 1fr); }
+      .steps-row { flex-direction: column; gap: 1.5rem; }
+      .steps-row::before { display: none; }
+    }
+    @media (max-width: 480px) {
+      .features-grid { grid-template-columns: 1fr; }
+      .stats-bar-inner { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo">
+      <span class="logo-icon">🏛️</span>
+      <span>NPS <span class="text-teal">Saathi</span></span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="chat.html">Chat</a></li>
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="optimizer.html">Optimizer</a></li>
+      <li><a href="risk.html">Risk Sim</a></li>
+      <li><a href="insights.html">Insights</a></li>
+      <li><a href="settings.html">Settings</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle" title="Toggle theme">🌙</button>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">☰</button>
+    </div>
+  </div>
+</nav>
+
+<div class="page-wrapper">
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">🏆 PFRDA Hackathon 2026 Entry</div>
+      <h1 data-i18n="hero_title">Your Personal AI Pension Companion</h1>
+      <p data-i18n="hero_subtitle">Understand your NPS journey with AI-powered insights. Plan contributions, simulate risks, and secure your retirement future — all in your language.</p>
+      <div class="hero-cta">
+        <a href="chat.html" class="btn btn-primary btn-lg">
+          💬 Start Talking to NPS Saathi
+        </a>
+        <a href="dashboard.html" class="btn btn-outline btn-lg">
+          📊 View Dashboard
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <span class="hero-stat-value">50M+</span>
+          <span class="hero-stat-label">NPS Subscribers (India)</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-value">₹11L Cr</span>
+          <span class="hero-stat-label">NPS Assets Under Management</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-value">3</span>
+          <span class="hero-stat-label">Languages Supported</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-value">100%</span>
+          <span class="hero-stat-label">Free — No Sign-up</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="section" style="background: var(--bg-primary)">
+    <div class="page-container">
+      <div class="section-header">
+        <h2>Everything You Need for <span class="text-teal">Retirement Success</span></h2>
+        <p>Powerful tools built specifically for NPS subscribers — from beginners to experts</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card observe-animate">
+          <div class="icon">🤖</div>
+          <h3 style="font-size:1.15rem;margin-bottom:0.5rem">Multilingual AI Assistant</h3>
+          <p>Ask questions in English, Hindi, or Marathi. Our AI understands NPS deeply and gives personalized, jargon-free answers.</p>
+          <a href="chat.html" class="btn btn-sm btn-outline" style="margin-top:1rem">Try it →</a>
+        </div>
+        <div class="feature-card observe-animate delay-1">
+          <div class="icon">❤️</div>
+          <h3 style="font-size:1.15rem;margin-bottom:0.5rem">Retirement Health Score</h3>
+          <p>Get a visual 0-100 health score showing how well-prepared you are. Includes gauge chart, corpus projection, and actionable advice.</p>
+          <a href="dashboard.html" class="btn btn-sm btn-outline" style="margin-top:1rem">Check Score →</a>
+        </div>
+        <div class="feature-card observe-animate delay-2">
+          <div class="icon">⚡</div>
+          <h3 style="font-size:1.15rem;margin-bottom:0.5rem">Risk & Shock Simulation</h3>
+          <p>See how market crashes, high inflation, and contribution gaps affect your retirement. Simulate 2008-style crashes and more.</p>
+          <a href="risk.html" class="btn btn-sm btn-outline" style="margin-top:1rem">Simulate →</a>
+        </div>
+        <div class="feature-card observe-animate delay-3">
+          <div class="icon">🎯</div>
+          <h3 style="font-size:1.15rem;margin-bottom:0.5rem">Contribution Optimizer</h3>
+          <p>Enter your target monthly pension. We reverse-calculate exactly how much you need to contribute monthly to achieve it.</p>
+          <a href="optimizer.html" class="btn btn-sm btn-outline" style="margin-top:1rem">Optimize →</a>
+        </div>
+        <div class="feature-card observe-animate delay-4">
+          <div class="icon">💡</div>
+          <h3 style="font-size:1.15rem;margin-bottom:0.5rem">Financial Literacy</h3>
+          <p>Learn about NPS fund types, annuities, tax benefits (Section 80CCD), lifecycle funds, and more through conversational AI.</p>
+          <a href="chat.html" class="btn btn-sm btn-outline" style="margin-top:1rem">Learn →</a>
+        </div>
+        <div class="feature-card observe-animate delay-5">
+          <div class="icon">🔒</div>
+          <h3 style="font-size:1.15rem;margin-bottom:0.5rem">Secure & Private</h3>
+          <p>All calculations happen locally in your browser. No personal data is stored on servers. Your financial info stays with you.</p>
+          <a href="about.html" class="btn btn-sm btn-outline" style="margin-top:1rem">Learn More →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats section -->
+  <div class="stats-bar">
+    <div class="stats-bar-inner">
+      <div class="stat-bar-item">
+        <span class="stat-bar-value">₹2L</span>
+        <span class="stat-bar-label">Max Annual Tax Savings</span>
+      </div>
+      <div class="stat-bar-item">
+        <span class="stat-bar-value">10-12%</span>
+        <span class="stat-bar-label">Average NPS Returns (p.a.)</span>
+      </div>
+      <div class="stat-bar-item">
+        <span class="stat-bar-value">0.01%</span>
+        <span class="stat-bar-label">Lowest Fund Mgmt Fee</span>
+      </div>
+      <div class="stat-bar-item">
+        <span class="stat-bar-value">60%</span>
+        <span class="stat-bar-label">Tax-Free Lump Sum at Retirement</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Benefits Section -->
+  <section class="section" style="background:var(--bg-secondary)">
+    <div class="page-container">
+      <div class="section-header">
+        <h2>Why Choose <span class="text-teal">NPS Saathi</span>?</h2>
+        <p>Designed for every Indian — from first-time earners to seasoned professionals</p>
+      </div>
+      <div class="benefits-grid">
+        <div class="benefit-item observe-animate">
+          <span class="benefit-icon">🧠</span>
+          <h3 style="margin-bottom:0.5rem">AI-Powered Intelligence</h3>
+          <p>Our smart NLP engine understands natural language queries and responds with contextual, accurate NPS information tailored to your situation.</p>
+        </div>
+        <div class="benefit-item observe-animate delay-1">
+          <span class="benefit-icon">📱</span>
+          <h3 style="margin-bottom:0.5rem">Works on Any Device</h3>
+          <p>Fully responsive design works seamlessly on mobile phones, tablets, and desktops. Access your retirement planning tools anywhere, anytime.</p>
+        </div>
+        <div class="benefit-item observe-animate delay-2">
+          <span class="benefit-icon">🌐</span>
+          <h3 style="margin-bottom:0.5rem">Multilingual Support</h3>
+          <p>Available in English, Hindi, and Marathi. Designed to serve India's diverse population with financial literacy in their native language.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it Works -->
+  <section class="section how-it-works">
+    <div class="page-container">
+      <div class="section-header">
+        <h2>How It <span class="text-teal">Works</span></h2>
+        <p>Get started with your personalized retirement planning in 3 simple steps</p>
+      </div>
+      <div class="steps-row">
+        <div class="step-col observe-animate">
+          <div class="step-circle">💬</div>
+          <h4 style="margin-bottom:0.5rem">1. Chat with AI</h4>
+          <p style="font-size:0.9rem">Ask any question about NPS in plain language. Get instant, personalized answers.</p>
+        </div>
+        <div class="step-col observe-animate delay-1">
+          <div class="step-circle">📊</div>
+          <h4 style="margin-bottom:0.5rem">2. View Your Score</h4>
+          <p style="font-size:0.9rem">Enter your details and see your retirement health score with visual projections.</p>
+        </div>
+        <div class="step-col observe-animate delay-2">
+          <div class="step-circle">🎯</div>
+          <h4 style="margin-bottom:0.5rem">3. Take Action</h4>
+          <p style="font-size:0.9rem">Follow personalized insights and optimized contribution plans to reach your goals.</p>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:3rem">
+        <a href="chat.html" class="btn btn-primary btn-lg">Get Started — It's Free 🚀</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-logo">🏛️ NPS <span class="text-teal">Saathi</span></div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="chat.html">Chat</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="optimizer.html">Optimizer</a>
+        <a href="risk.html">Risk Sim</a>
+        <a href="insights.html">Insights</a>
+        <a href="about.html">About</a>
+        <a href="settings.html">Settings</a>
+      </div>
+      <p class="footer-copy" data-i18n="footer_copy">© 2026 NPS Saathi · Built for PFRDA Hackathon 2026 · All calculations are indicative only</p>
+    </div>
+  </footer>
+</div>
+
+<script src="js/utils.js"></script>
+<script src="js/main.js"></script>
+<script src="js/settings.js"></script>
+</body>
+</html>

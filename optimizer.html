@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contribution Optimizer — NPS Saathi</title>
+  <link rel="stylesheet" href="css/themes.css">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <script src="js/vendor/chart.min.js"></script>
+  <style>
+    .optimizer-layout {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+    .chart-container {
+      position: relative;
+      height: 300px;
+    }
+    @media (max-width: 900px) {
+      .optimizer-layout { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo">
+      <span class="logo-icon">🏛️</span>
+      <span>NPS <span class="text-teal">Saathi</span></span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="chat.html">Chat</a></li>
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="optimizer.html">Optimizer</a></li>
+      <li><a href="risk.html">Risk Sim</a></li>
+      <li><a href="insights.html">Insights</a></li>
+      <li><a href="settings.html">Settings</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle" title="Toggle theme">🌙</button>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">☰</button>
+    </div>
+  </div>
+</nav>
+
+<div class="page-wrapper">
+  <div class="page-header">
+    <div class="page-container">
+      <span class="page-header-icon">🎯</span>
+      <h1>Contribution Optimizer</h1>
+      <p>Enter your target monthly pension and we'll calculate exactly how much to save</p>
+    </div>
+  </div>
+
+  <div class="page-container">
+    <div class="optimizer-layout">
+      <!-- Form -->
+      <div>
+        <div class="card">
+          <div class="card-header">
+            <h3 style="font-size:1.1rem">🎯 Optimization Inputs</h3>
+            <span class="badge badge-blue">Goal-Based</span>
+          </div>
+          <form id="optimizerForm">
+            <div class="form-group">
+              <label class="form-label" for="targetPension">🏠 Target Monthly Pension (₹)</label>
+              <div class="input-group">
+                <span class="input-group-prefix">₹</span>
+                <input type="number" class="form-control" id="targetPension" placeholder="e.g. 50000" min="1000" max="10000000" step="1000" value="50000">
+              </div>
+              <small style="font-size:0.75rem;color:var(--text-muted);margin-top:0.25rem;display:block">Recommended: 70-80% of current monthly income</small>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="optAge">🎂 Current Age</label>
+              <input type="number" class="form-control" id="optAge" value="30" min="18" max="59">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="optRetireAge">🏖️ Planned Retirement Age</label>
+              <input type="number" class="form-control" id="optRetireAge" value="60" min="45" max="75">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="currentContrib">💰 Current Monthly Contribution (₹)</label>
+              <div class="input-group">
+                <span class="input-group-prefix">₹</span>
+                <input type="number" class="form-control" id="currentContrib" placeholder="e.g. 10000" min="0" step="500" value="10000">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="optReturn">📈 Expected Annual Return (%)</label>
+              <input type="number" class="form-control" id="optReturn" value="10" min="1" max="20" step="0.5">
+            </div>
+
+            <button type="submit" class="btn btn-primary w-full">
+              🎯 Calculate Required Contribution
+            </button>
+          </form>
+        </div>
+
+        <!-- How it works -->
+        <div class="card-flat" style="margin-top:1rem;padding:1.25rem">
+          <h4 style="font-size:0.9rem;margin-bottom:0.75rem">📐 How We Calculate</h4>
+          <p style="font-size:0.8rem;color:var(--text-secondary)">
+            1. Target Corpus = (Monthly Pension × 12) ÷ 4% withdrawal rate<br>
+            2. Required Contribution = Reverse SIP formula<br>
+            3. Gap = Required − Current contribution
+          </p>
+        </div>
+      </div>
+
+      <!-- Results -->
+      <div id="optimizerResults" style="display:none">
+        <!-- Summary Cards -->
+        <div class="grid-2" style="margin-bottom:1.5rem">
+          <div class="stat-card" style="border-top:3px solid var(--accent-teal)">
+            <div class="stat-icon teal">🎯</div>
+            <span class="stat-value text-teal" id="requiredContrib">₹0/mo</span>
+            <span class="stat-label">Required Monthly Contribution</span>
+          </div>
+          <div class="stat-card" style="border-top:3px solid var(--accent-blue)">
+            <div class="stat-icon">🏆</div>
+            <span class="stat-value" id="targetCorpus">₹0</span>
+            <span class="stat-label">Target Corpus Needed</span>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon green">📈</div>
+            <span class="stat-value text-success" id="currentProjectedCorpus">₹0</span>
+            <span class="stat-label">Current Plan Corpus</span>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">💸</div>
+            <span class="stat-value" id="currentProjectedPension">₹0/mo</span>
+            <span class="stat-label">Current Plan Pension</span>
+          </div>
+        </div>
+
+        <!-- Gap Alert -->
+        <div class="alert alert-warning" id="gapMessage" style="margin-bottom:1.5rem">
+          <span class="alert-icon">⚡</span>
+          <span>Calculate to see your gap analysis.</span>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="card-flat" style="margin-bottom:1.5rem;padding:1.25rem">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem">
+            <span style="font-size:0.875rem;font-weight:600">Funding Progress</span>
+            <span style="font-size:0.875rem;font-weight:700;color:var(--accent-teal)" id="progressLabel">0%</span>
+          </div>
+          <div class="progress-bar-container" style="height:14px">
+            <div class="progress-bar-fill" id="progressFill" style="width:0%"></div>
+          </div>
+          <div style="display:flex;justify-content:space-between;margin-top:0.35rem;font-size:0.75rem;color:var(--text-muted)">
+            <span>Current: <strong id="gapAmount">₹0</strong> gap</span>
+            <span>Gap: <strong id="gapPercent">0%</strong></span>
+          </div>
+        </div>
+
+        <!-- Chart -->
+        <div class="card" style="margin-bottom:1.5rem">
+          <h3 style="font-size:1rem;margin-bottom:1.25rem">📊 Current vs Required Contribution Plan</h3>
+          <div class="chart-container">
+            <canvas id="optimizerChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Incremental Plan Table -->
+        <div class="card">
+          <div class="card-header">
+            <h3 style="font-size:1rem">📅 Step-Up Contribution Plan</h3>
+            <span class="badge badge-green">Incremental</span>
+          </div>
+          <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:1rem">
+            Gradually increase contributions over time — matching salary increments
+          </p>
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Timeline</th>
+                  <th>Monthly Contribution</th>
+                  <th>Projected Corpus</th>
+                  <th>Monthly Pension</th>
+                  <th>Goal Progress</th>
+                </tr>
+              </thead>
+              <tbody id="incrementalTable">
+                <tr><td colspan="5" style="text-align:center;color:var(--text-muted)">Run calculation to see plan</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div style="display:flex;gap:1rem;flex-wrap:wrap;margin-top:1.5rem">
+          <a href="dashboard.html" class="btn btn-primary">View Health Score →</a>
+          <a href="risk.html" class="btn btn-outline">Simulate Risks →</a>
+          <a href="chat.html" class="btn btn-outline-teal">Ask AI →</a>
+        </div>
+      </div>
+
+      <!-- Empty State -->
+      <div id="optEmptyState" style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4rem 2rem;text-align:center">
+        <div style="font-size:4rem;margin-bottom:1rem">🎯</div>
+        <h3>Set Your Pension Goal</h3>
+        <p style="max-width:360px">Enter your target monthly pension and current contribution, then click Calculate to see your optimization plan.</p>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-logo">🏛️ NPS <span class="text-teal">Saathi</span></div>
+      <p class="footer-copy">© 2026 NPS Saathi · PFRDA Hackathon 2026</p>
+    </div>
+  </footer>
+</div>
+
+<script src="js/utils.js"></script>
+<script src="js/main.js"></script>
+<script src="js/settings.js"></script>
+<script src="js/optimizer.js"></script>
+<script>
+  document.getElementById('optimizerForm').addEventListener('submit', function() {
+    document.getElementById('optEmptyState').style.display = 'none';
+  });
+</script>
+</body>
+</html>

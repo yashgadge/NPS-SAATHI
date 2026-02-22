@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Retirement Health Dashboard — NPS Saathi</title>
+  <link rel="stylesheet" href="css/themes.css">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <script src="js/vendor/chart.min.js"></script>
+  <style>
+    .dashboard-layout {
+      display: grid;
+      grid-template-columns: 380px 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .results-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .chart-container {
+      position: relative;
+      height: 320px;
+    }
+
+    @media (max-width: 900px) {
+      .dashboard-layout { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 540px) {
+      .results-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo">
+      <span class="logo-icon">🏛️</span>
+      <span>NPS <span class="text-teal">Saathi</span></span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="chat.html">Chat</a></li>
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="optimizer.html">Optimizer</a></li>
+      <li><a href="risk.html">Risk Sim</a></li>
+      <li><a href="insights.html">Insights</a></li>
+      <li><a href="settings.html">Settings</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle" title="Toggle theme">🌙</button>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">☰</button>
+    </div>
+  </div>
+</nav>
+
+<div class="page-wrapper">
+  <!-- Page Header -->
+  <div class="page-header">
+    <div class="page-container">
+      <span class="page-header-icon">❤️</span>
+      <h1>Retirement Health Dashboard</h1>
+      <p>Calculate your retirement health score and visualize your corpus growth journey</p>
+    </div>
+  </div>
+
+  <div class="page-container">
+    <div class="dashboard-layout">
+      <!-- Form Panel -->
+      <div>
+        <div class="card">
+          <div class="card-header">
+            <h3 style="font-size:1.1rem">📋 Your Details</h3>
+            <span class="badge badge-teal">Health Calculator</span>
+          </div>
+          <form id="dashboardForm">
+            <div class="form-group">
+              <label class="form-label" for="dashboardName">👤 Your Name</label>
+              <input type="text" class="form-control" id="dashboardName" placeholder="e.g. Priya Sharma" maxlength="50">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="currentAge">🎂 Current Age: <span id="ageDisplay" style="color:var(--accent-blue);font-weight:700">30</span> years</label>
+              <input type="range" class="form-range" id="currentAge" min="18" max="59" value="30" step="1">
+              <div class="range-display">
+                <span style="font-size:0.75rem;color:var(--text-muted)">18</span>
+                <span style="font-size:0.75rem;color:var(--text-muted)">59</span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="retirementAge">🏖️ Retirement Age: <span id="retireDisplay" style="color:var(--accent-blue);font-weight:700">60</span> years</label>
+              <input type="range" class="form-range" id="retirementAge" min="45" max="75" value="60" step="1">
+              <div class="range-display">
+                <span style="font-size:0.75rem;color:var(--text-muted)">45</span>
+                <span style="font-size:0.75rem;color:var(--text-muted)">75</span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="monthlyContrib">💰 Monthly Contribution (₹)</label>
+              <div class="input-group">
+                <span class="input-group-prefix">₹</span>
+                <input type="number" class="form-control" id="monthlyContrib" placeholder="e.g. 10000" min="500" max="1000000" step="500">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="expectedReturn">📈 Expected Annual Return (%)</label>
+              <input type="number" class="form-control" id="expectedReturn" value="10" min="1" max="20" step="0.5">
+              <small style="font-size:0.75rem;color:var(--text-muted);margin-top:0.25rem;display:block">Historical NPS equity returns: 10-12% p.a.</small>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-full" style="margin-top:0.5rem">
+              📊 Calculate Health Score
+            </button>
+          </form>
+        </div>
+
+        <!-- Quick Info Card -->
+        <div class="card-flat" style="margin-top:1rem;padding:1rem">
+          <p style="font-size:0.8rem;color:var(--text-muted);margin:0">
+            💡 <strong>Tip:</strong> Try increasing your monthly contribution by just ₹500 and see how dramatically it improves your score!
+          </p>
+        </div>
+      </div>
+
+      <!-- Results Panel -->
+      <div id="resultsSection" style="display:none">
+        <!-- Gauge Card -->
+        <div class="card" style="margin-bottom:1.5rem;text-align:center">
+          <h3 style="margin-bottom:1.5rem;font-size:1.1rem">🎯 Retirement Health Score</h3>
+
+          <!-- Semi-circle Gauge -->
+          <div class="gauge-container">
+            <div class="gauge-wrapper">
+              <div class="gauge-bg"></div>
+              <div class="gauge-fill" id="gaugeFill"></div>
+              <div class="gauge-center">
+                <span class="gauge-value" id="gaugeValue" style="color:var(--accent-green)">0</span>
+                <span class="gauge-label">/100</span>
+              </div>
+            </div>
+            <div class="gauge-status" id="gaugeStatus">Calculating...</div>
+          </div>
+
+          <div id="healthLabel" style="font-size:1.1rem;font-weight:700;margin:0.5rem 0;color:var(--accent-green)"></div>
+
+          <div class="alert alert-info" id="adviceSection" style="margin-top:1rem;text-align:left">
+            <span class="alert-icon">💡</span>
+            <span id="adviceText">Your personalized advice will appear here.</span>
+          </div>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="results-grid">
+          <div class="stat-card">
+            <div class="stat-icon teal">💰</div>
+            <span class="stat-value text-teal" id="projectedCorpus">₹0</span>
+            <span class="stat-label">Projected Corpus</span>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">🏠</div>
+            <span class="stat-value" id="monthlyPension">₹0/mo</span>
+            <span class="stat-label">Est. Monthly Pension</span>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon green">⏱️</div>
+            <span class="stat-value text-success" id="yearsToRetire">0 years</span>
+            <span class="stat-label">Years to Retirement</span>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon orange">📥</div>
+            <span class="stat-value" id="totalInvested">₹0</span>
+            <span class="stat-label">Total Invested</span>
+          </div>
+        </div>
+
+        <!-- Wealth Gain Highlight -->
+        <div class="card-gradient" style="margin-bottom:1.5rem;text-align:center;padding:1.25rem">
+          <div style="font-size:0.85rem;color:var(--text-muted);margin-bottom:0.25rem">💎 Wealth Gain (Interest Earnings)</div>
+          <div style="font-size:2rem;font-weight:800;color:var(--accent-teal)" id="wealthGain">₹0</div>
+          <div style="font-size:0.8rem;color:var(--text-muted)">Power of compounding working for you!</div>
+        </div>
+
+        <!-- Chart -->
+        <div class="card">
+          <h3 style="font-size:1rem;margin-bottom:1.25rem">📈 Corpus Growth Projection</h3>
+          <div class="chart-container">
+            <canvas id="corpusChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div style="display:flex;gap:1rem;flex-wrap:wrap;margin-top:1.5rem">
+          <a href="insights.html" class="btn btn-primary">View My Insights →</a>
+          <a href="optimizer.html" class="btn btn-outline">Optimize Contributions →</a>
+          <a href="risk.html" class="btn btn-outline-teal">Simulate Risks →</a>
+        </div>
+      </div>
+
+      <!-- Empty State (before calculation) -->
+      <div id="emptyState" style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4rem 2rem;text-align:center">
+        <div style="font-size:4rem;margin-bottom:1rem">📊</div>
+        <h3>Calculate Your Health Score</h3>
+        <p style="max-width:360px">Fill in your details on the left and click "Calculate Health Score" to see your personalized retirement dashboard.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-logo">🏛️ NPS <span class="text-teal">Saathi</span></div>
+      <p class="footer-copy">© 2026 NPS Saathi · PFRDA Hackathon 2026 · Calculations are indicative only</p>
+    </div>
+  </footer>
+</div>
+
+<script src="js/utils.js"></script>
+<script src="js/main.js"></script>
+<script src="js/settings.js"></script>
+<script src="js/dashboard.js"></script>
+<script>
+  // Show/hide empty state
+  document.getElementById('dashboardForm').addEventListener('submit', function() {
+    document.getElementById('emptyState').style.display = 'none';
+  });
+</script>
+</body>
+</html>

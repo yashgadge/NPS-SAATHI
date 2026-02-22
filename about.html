@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About & Architecture — NPS Saathi</title>
+  <link rel="stylesheet" href="css/themes.css">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <style>
+    .tech-item {
+      padding: 0.75rem 1rem;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: var(--transition);
+      cursor: default;
+    }
+    .tech-item:hover {
+      border-color: var(--accent-teal);
+      color: var(--accent-teal);
+      box-shadow: var(--shadow);
+    }
+    .tech-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+    }
+    .arch-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    @media (max-width: 640px) {
+      .tech-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo">
+      <span class="logo-icon">🏛️</span>
+      <span>NPS <span class="text-teal">Saathi</span></span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="chat.html">Chat</a></li>
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="optimizer.html">Optimizer</a></li>
+      <li><a href="risk.html">Risk Sim</a></li>
+      <li><a href="insights.html">Insights</a></li>
+      <li><a href="settings.html">Settings</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle" title="Toggle theme">🌙</button>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">☰</button>
+    </div>
+  </div>
+</nav>
+
+<div class="page-wrapper">
+  <div class="page-header">
+    <div class="page-container">
+      <span class="page-header-icon">🏛️</span>
+      <h1>About NPS Saathi</h1>
+      <p>The AI-powered pension companion built for PFRDA Hackathon 2026</p>
+    </div>
+  </div>
+
+  <div class="page-container narrow">
+
+    <!-- Mission Section -->
+    <div class="card" style="margin-bottom:1.5rem">
+      <div class="card-header">
+        <h3 style="font-size:1.1rem">🎯 Our Mission</h3>
+        <span class="badge badge-teal">PFRDA 2026</span>
+      </div>
+      <p style="font-size:1rem;line-height:1.8;color:var(--text-primary);font-weight:500;margin-bottom:1rem">
+        "To democratize retirement planning by making NPS accessible, understandable, and actionable for every Indian — regardless of financial literacy level or language."
+      </p>
+      <p>NPS Saathi bridges the gap between complex pension regulations and everyday Indians. Through conversational AI, visual dashboards, and personalized recommendations, we empower over 50 million NPS subscribers to make informed retirement decisions.</p>
+      <div class="grid-2" style="margin-top:1.5rem;gap:1rem">
+        <div class="card-gradient" style="padding:1rem;text-align:center;border-radius:var(--radius-md)">
+          <div style="font-size:1.75rem;font-weight:800;color:var(--accent-blue)">50M+</div>
+          <div style="font-size:0.8rem;color:var(--text-muted)">NPS Subscribers in India</div>
+        </div>
+        <div class="card-gradient" style="padding:1rem;text-align:center;border-radius:var(--radius-md)">
+          <div style="font-size:1.75rem;font-weight:800;color:var(--accent-teal)">₹11L Cr</div>
+          <div style="font-size:0.8rem;color:var(--text-muted)">Assets Under Management</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- How AI Logic Works -->
+    <div class="card" style="margin-bottom:1.5rem">
+      <div class="card-header">
+        <h3 style="font-size:1.1rem">🤖 How the AI Logic Works</h3>
+        <span class="badge badge-blue">Simulated NLP</span>
+      </div>
+      <p style="margin-bottom:1.25rem">NPS Saathi uses a <strong>keyword-based Natural Language Processing (NLP) simulation</strong> with a rule-based response engine.</p>
+
+      <div style="display:flex;flex-direction:column;gap:1rem">
+        <div class="step-item">
+          <div class="step-number">1</div>
+          <div class="step-content">
+            <h4 style="font-size:0.9rem">Input Tokenization</h4>
+            <p style="font-size:0.85rem">User input is converted to lowercase and split into tokens (words). Common filler words are deprioritized.</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-number">2</div>
+          <div class="step-content">
+            <h4 style="font-size:0.9rem">Intent Matching</h4>
+            <p style="font-size:0.85rem">Each token is compared against a comprehensive keyword map with 15+ intent categories (NPS basics, contributions, tax, withdrawal, etc.).</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-number">3</div>
+          <div class="step-content">
+            <h4 style="font-size:0.9rem">Contextual Response</h4>
+            <p style="font-size:0.85rem">The best-matching intent triggers a rich, pre-authored response with formatting, tables, examples, and follow-up suggestions.</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-number">4</div>
+          <div class="step-content">
+            <h4 style="font-size:0.9rem">Personalization</h4>
+            <p style="font-size:0.85rem">Responses are personalized with user name and session data (age, contribution, corpus) stored in localStorage.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="alert alert-info" style="margin-top:1.25rem">
+        <span class="alert-icon">💡</span>
+        <span>In production, this would be replaced with a real LLM API (GPT-4/Gemini) integrated with PFRDA's NPS knowledge base.</span>
+      </div>
+    </div>
+
+    <!-- Architecture Diagram -->
+    <div class="card" style="margin-bottom:1.5rem">
+      <div class="card-header">
+        <h3 style="font-size:1.1rem">🏗️ Application Architecture</h3>
+        <span class="badge badge-blue">4 Layers</span>
+      </div>
+      <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:1.5rem">Hover over each layer to explore. Arrows show data flow from user to storage.</p>
+
+      <div class="arch-stack">
+        <!-- Layer 1 -->
+        <div class="arch-layer">
+          <div class="arch-layer-title">Layer 1 — User Interface</div>
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap">
+            <span class="badge badge-blue">HTML5 Semantic</span>
+            <span class="badge badge-blue">CSS Grid/Flexbox</span>
+            <span class="badge badge-blue">Responsive Design</span>
+            <span class="badge badge-blue">Dark/Light Themes</span>
+            <span class="badge badge-blue">Accessibility (WCAG)</span>
+          </div>
+          <p style="font-size:0.8rem;color:var(--text-muted);margin-top:0.5rem;margin-bottom:0">8 pages: Landing, Chat, Dashboard, Optimizer, Risk, Insights, Settings, About</p>
+        </div>
+        <div class="arch-connector"></div>
+
+        <!-- Layer 2 -->
+        <div class="arch-layer">
+          <div class="arch-layer-title">Layer 2 — AI Logic Engine</div>
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap">
+            <span class="badge badge-teal">Keyword NLP</span>
+            <span class="badge badge-teal">Rule-Based Engine</span>
+            <span class="badge badge-teal">Response Map (15+ intents)</span>
+            <span class="badge badge-teal">Sentiment Detection</span>
+            <span class="badge badge-teal">Follow-up Suggestions</span>
+          </div>
+          <p style="font-size:0.8rem;color:var(--text-muted);margin-top:0.5rem;margin-bottom:0">chat.js — Simulated NLP with typing animation and chat history</p>
+        </div>
+        <div class="arch-connector"></div>
+
+        <!-- Layer 3 -->
+        <div class="arch-layer">
+          <div class="arch-layer-title">Layer 3 — Financial Forecasting Engine</div>
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap">
+            <span class="badge badge-orange">SIP Compound Interest</span>
+            <span class="badge badge-orange">Reverse Calculation</span>
+            <span class="badge badge-orange">Stress Testing</span>
+            <span class="badge badge-orange">Chart.js Visualization</span>
+            <span class="badge badge-orange">Health Score Algorithm</span>
+          </div>
+          <p style="font-size:0.8rem;color:var(--text-muted);margin-top:0.5rem;margin-bottom:0">utils.js, dashboard.js, optimizer.js, risk.js — Mathematical models</p>
+        </div>
+        <div class="arch-connector"></div>
+
+        <!-- Layer 4 -->
+        <div class="arch-layer">
+          <div class="arch-layer-title">Layer 4 — Data Storage</div>
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap">
+            <span class="badge badge-green">localStorage</span>
+            <span class="badge badge-green">Session Management</span>
+            <span class="badge badge-green">User Preferences</span>
+            <span class="badge badge-green">Chat History</span>
+            <span class="badge badge-green">Zero Server Calls</span>
+          </div>
+          <p style="font-size:0.8rem;color:var(--text-muted);margin-top:0.5rem;margin-bottom:0">All data stays in your browser — no backend, no database, no privacy concerns</p>
+        </div>
+        <div class="arch-connector"></div>
+
+        <!-- Layer 5 -->
+        <div class="arch-layer" style="border-style:dashed;opacity:0.7">
+          <div class="arch-layer-title">Layer 5 — API-Ready Backend (Future)</div>
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap">
+            <span class="badge badge-red">PFRDA API</span>
+            <span class="badge badge-red">LLM Integration (GPT-4)</span>
+            <span class="badge badge-red">Real-time NPS Data</span>
+            <span class="badge badge-red">Push Notifications</span>
+          </div>
+          <p style="font-size:0.8rem;color:var(--text-muted);margin-top:0.5rem;margin-bottom:0">Future integration layer — all front-end logic is already API-ready</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Data Privacy -->
+    <div class="card" style="margin-bottom:1.5rem">
+      <div class="card-header">
+        <h3 style="font-size:1.1rem">🔒 Data Privacy</h3>
+        <span class="badge badge-green">100% Private</span>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:0.75rem">
+        <div class="alert alert-success">
+          <span class="alert-icon">✅</span>
+          <span>All calculations happen <strong>entirely in your browser</strong>. Zero data is sent to any server.</span>
+        </div>
+        <div class="alert alert-success">
+          <span class="alert-icon">✅</span>
+          <span>Your name, age, and financial details are stored only in <strong>localStorage</strong> on your device.</span>
+        </div>
+        <div class="alert alert-success">
+          <span class="alert-icon">✅</span>
+          <span>Chat history is stored locally and <strong>never transmitted</strong> to any external service.</span>
+        </div>
+        <div class="alert alert-info">
+          <span class="alert-icon">ℹ️</span>
+          <span>You can clear all stored data anytime via <a href="settings.html">Settings → Clear Session Data</a>.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- User Consent Simulation -->
+    <div class="card" style="margin-bottom:1.5rem">
+      <div class="card-header">
+        <h3 style="font-size:1.1rem">📋 User Consent</h3>
+        <span class="badge badge-blue">Simulation</span>
+      </div>
+      <p style="margin-bottom:1rem;font-size:0.9rem">By using NPS Saathi, you consent to local storage of your preferences and calculation data for a personalized experience. No data is shared externally.</p>
+      <div class="alert alert-warning" style="margin-bottom:1rem">
+        <span class="alert-icon">⚠️</span>
+        <span><strong>Disclaimer:</strong> NPS Saathi provides indicative calculations only. Always consult PFRDA-registered financial advisors for investment decisions. Past returns do not guarantee future performance.</span>
+      </div>
+      <button class="btn btn-primary" id="consentBtn">✅ I Understand & Give Consent</button>
+    </div>
+
+    <!-- Technology Stack -->
+    <div class="card" style="margin-bottom:1.5rem">
+      <div class="card-header">
+        <h3 style="font-size:1.1rem">⚙️ Technology Stack</h3>
+        <span class="badge badge-teal">Open Web</span>
+      </div>
+      <div class="tech-grid">
+        <div class="tech-item">
+          <span>📄</span> HTML5 Semantic
+        </div>
+        <div class="tech-item">
+          <span>🎨</span> CSS3 + Variables
+        </div>
+        <div class="tech-item">
+          <span>⚡</span> Vanilla JavaScript
+        </div>
+        <div class="tech-item">
+          <span>📊</span> Chart.js 4.4
+        </div>
+        <div class="tech-item">
+          <span>💾</span> localStorage API
+        </div>
+        <div class="tech-item">
+          <span>📱</span> Mobile-First CSS
+        </div>
+        <div class="tech-item">
+          <span>🌐</span> CSS Grid/Flexbox
+        </div>
+        <div class="tech-item">
+          <span>🎭</span> CSS Animations
+        </div>
+        <div class="tech-item">
+          <span>♿</span> ARIA Accessibility
+        </div>
+      </div>
+      <div class="alert alert-info" style="margin-top:1.25rem">
+        <span class="alert-icon">💡</span>
+        <span>Built entirely with open web standards — <strong>no frameworks, no build tools, no dependencies</strong> (except Chart.js via CDN). Works offline after first load.</span>
+      </div>
+    </div>
+
+    <!-- Contact / Credits -->
+    <div class="card-flat" style="padding:1.5rem;background:var(--bg-secondary);border-radius:var(--radius-lg);text-align:center">
+      <div style="font-size:2rem;margin-bottom:0.75rem">🏛️</div>
+      <h3 style="font-size:1rem;margin-bottom:0.5rem">NPS Saathi</h3>
+      <p style="font-size:0.85rem">Developed for PFRDA Hackathon 2026 · All rights reserved</p>
+      <p style="font-size:0.8rem;color:var(--text-muted)">Built with ❤️ for India's retirement security</p>
+      <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-top:1rem">
+        <a href="index.html" class="btn btn-primary btn-sm">🏠 Home</a>
+        <a href="chat.html" class="btn btn-outline btn-sm">💬 Try Chat</a>
+        <a href="dashboard.html" class="btn btn-outline-teal btn-sm">📊 Dashboard</a>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-logo">🏛️ NPS <span class="text-teal">Saathi</span></div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="chat.html">Chat</a>
+        <a href="settings.html">Settings</a>
+        <a href="about.html">About</a>
+      </div>
+      <p class="footer-copy">© 2026 NPS Saathi · PFRDA Hackathon 2026 · Calculations are indicative only</p>
+    </div>
+  </footer>
+</div>
+
+<script src="js/utils.js"></script>
+<script src="js/main.js"></script>
+<script src="js/settings.js"></script>
+<script src="js/about.js"></script>
+</body>
+</html>
