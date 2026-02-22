@@ -1,0 +1,62 @@
+/* =============================================
+   NPS Saathi - Theme Variables
+   Light & Dark Mode CSS Custom Properties
+   ============================================= */
+
+:root {
+  --bg-primary: #ffffff;
+  --bg-secondary: #f8fafc;
+  --bg-card: #ffffff;
+  --bg-sidebar: #f1f5f9;
+  --text-primary: #1e293b;
+  --text-secondary: #64748b;
+  --text-muted: #94a3b8;
+  --accent-blue: #1e3a8a;
+  --accent-teal: #0d9488;
+  --accent-blue-light: #3b82f6;
+  --accent-teal-light: #14b8a6;
+  --accent-red: #ef4444;
+  --accent-orange: #f97316;
+  --accent-green: #22c55e;
+  --accent-yellow: #eab308;
+  --border-color: #e2e8f0;
+  --border-focus: #3b82f6;
+  --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.1), 0 4px 10px rgba(0, 0, 0, 0.05);
+  --shadow-xl: 0 20px 40px rgba(0, 0, 0, 0.12);
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+  --transition: all 0.3s ease;
+  --nav-height: 68px;
+  --gradient-primary: linear-gradient(135deg, #1e3a8a 0%, #0d9488 100%);
+  --gradient-card: linear-gradient(135deg, #f0f9ff 0%, #f0fdfa 100%);
+  --gradient-hero: linear-gradient(135deg, #eff6ff 0%, #f0fdfa 50%, #faf5ff 100%);
+}
+
+[data-theme="dark"] {
+  --bg-primary: #0f172a;
+  --bg-secondary: #1a2744;
+  --bg-card: #1e293b;
+  --bg-sidebar: #162032;
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --accent-blue: #3b82f6;
+  --accent-teal: #14b8a6;
+  --accent-blue-light: #60a5fa;
+  --accent-teal-light: #2dd4bf;
+  --border-color: #334155;
+  --border-focus: #60a5fa;
+  --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -1px rgba(0, 0, 0, 0.2);
+  --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.3), 0 4px 10px rgba(0, 0, 0, 0.2);
+  --shadow-xl: 0 20px 40px rgba(0, 0, 0, 0.4);
+  --gradient-card: linear-gradient(135deg, #1e293b 0%, #1a3a3a 100%);
+  --gradient-hero: linear-gradient(135deg, #0f1f3d 0%, #0f2a28 50%, #1a0f2a 100%);
+}
+
+/* Smooth theme transition */
+*, *::before, *::after {
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.2s ease;
+}

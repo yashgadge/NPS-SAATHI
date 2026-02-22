@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Risk & Shock Simulation — NPS Saathi</title>
+  <link rel="stylesheet" href="css/themes.css">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <style>
+    .risk-layout {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+    .scenarios-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .scenario-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem;
+      transition: var(--transition);
+    }
+    .scenario-card:hover {
+      box-shadow: var(--shadow-lg);
+    }
+    .scenario-icon {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+    .scenario-name {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+    .scenario-desc {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+    .scenario-corpus {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+    .scenario-diff {
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+    .chart-container {
+      position: relative;
+      height: 320px;
+    }
+    @media (max-width: 900px) {
+      .risk-layout { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .scenarios-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo">
+      <span class="logo-icon">🏛️</span>
+      <span>NPS <span class="text-teal">Saathi</span></span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="chat.html">Chat</a></li>
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="optimizer.html">Optimizer</a></li>
+      <li><a href="risk.html">Risk Sim</a></li>
+      <li><a href="insights.html">Insights</a></li>
+      <li><a href="settings.html">Settings</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle" title="Toggle theme">🌙</button>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">☰</button>
+    </div>
+  </div>
+</nav>
+
+<div class="page-wrapper">
+  <div class="page-header">
+    <div class="page-container">
+      <span class="page-header-icon">⚡</span>
+      <h1>Risk & Shock Simulation</h1>
+      <p>See how market crashes, inflation, and life events impact your retirement corpus</p>
+    </div>
+  </div>
+
+  <div class="page-container">
+    <div class="risk-layout">
+      <!-- Form -->
+      <div>
+        <div class="card">
+          <div class="card-header">
+            <h3 style="font-size:1.1rem">📋 Simulation Inputs</h3>
+            <span class="badge badge-red">Stress Test</span>
+          </div>
+          <form id="riskForm">
+            <div class="form-group">
+              <label class="form-label" for="riskAge">🎂 Current Age</label>
+              <input type="number" class="form-control" id="riskAge" value="30" min="18" max="59">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="riskRetireAge">🏖️ Retirement Age</label>
+              <input type="number" class="form-control" id="riskRetireAge" value="60" min="45" max="75">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="riskContrib">💰 Monthly Contribution (₹)</label>
+              <div class="input-group">
+                <span class="input-group-prefix">₹</span>
+                <input type="number" class="form-control" id="riskContrib" placeholder="e.g. 10000" min="500" step="500" value="10000">
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="riskReturn">📈 Normal Annual Return (%)</label>
+              <input type="number" class="form-control" id="riskReturn" value="10" min="1" max="20" step="0.5">
+            </div>
+            <button type="submit" class="btn btn-primary w-full">⚡ Run All Simulations</button>
+          </form>
+        </div>
+
+        <!-- Special Scenarios -->
+        <div class="card-flat" style="margin-top:1rem;padding:1.25rem">
+          <h4 style="font-size:0.9rem;margin-bottom:0.75rem">🔥 Special Scenarios</h4>
+          <div style="display:flex;flex-direction:column;gap:0.5rem">
+            <button class="btn btn-outline w-full" id="btn2008" style="font-size:0.85rem;justify-content:flex-start">
+              📉 2008-Style Crash (-30% yr1, -20% yr2)
+            </button>
+            <button class="btn btn-outline-teal w-full" id="btnInflationSpike" style="font-size:0.85rem;justify-content:flex-start">
+              🔥 Inflation Spike (15% for 3 years)
+            </button>
+          </div>
+        </div>
+
+        <!-- Legend -->
+        <div class="card-flat" style="margin-top:1rem;padding:1.25rem">
+          <h4 style="font-size:0.875rem;margin-bottom:0.75rem">🚦 Risk Indicator</h4>
+          <div style="display:flex;flex-direction:column;gap:0.5rem;font-size:0.8rem">
+            <div style="display:flex;align-items:center;gap:0.5rem">
+              <div style="width:12px;height:12px;border-radius:50%;background:var(--accent-green)"></div>
+              <span>Impact &lt; 10% — Low Risk</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:0.5rem">
+              <div style="width:12px;height:12px;border-radius:50%;background:var(--accent-yellow)"></div>
+              <span>Impact 10–25% — Medium Risk</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:0.5rem">
+              <div style="width:12px;height:12px;border-radius:50%;background:var(--accent-red)"></div>
+              <span>Impact &gt; 25% — High Risk</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Results -->
+      <div id="riskResults" style="display:none">
+        <!-- Base Scenario -->
+        <div class="card-gradient" style="margin-bottom:1.5rem;display:flex;gap:2rem;flex-wrap:wrap;align-items:center;justify-content:center;text-align:center;padding:1.5rem">
+          <div>
+            <div style="font-size:0.8rem;color:var(--text-muted)">📊 Normal Scenario Corpus</div>
+            <div style="font-size:2rem;font-weight:800;color:var(--accent-teal)" id="baseCorpus">₹0</div>
+          </div>
+          <div>
+            <div style="font-size:0.8rem;color:var(--text-muted)">🏠 Monthly Pension</div>
+            <div style="font-size:2rem;font-weight:800;color:var(--accent-blue)" id="basePension">₹0/mo</div>
+          </div>
+          <div>
+            <span class="badge badge-green" style="font-size:0.9rem;padding:0.5rem 1rem">✅ Baseline</span>
+          </div>
+        </div>
+
+        <!-- Stress Scenario Cards -->
+        <div class="scenarios-grid">
+          <!-- Market Downturn -->
+          <div class="scenario-card" style="border-top:3px solid var(--accent-red)">
+            <div class="scenario-icon">📉</div>
+            <div class="scenario-name">Market Downturn</div>
+            <div class="scenario-desc">-10% returns yr1, 0% yr2, 8% recovery</div>
+            <div class="scenario-corpus" id="downturnCorpus">₹0</div>
+            <div class="scenario-diff" id="downturnDiff" style="color:var(--accent-red)">0%</div>
+            <div style="margin-top:0.75rem">
+              <div style="font-size:0.75rem;color:var(--text-muted);margin-bottom:0.35rem">Risk Level:</div>
+              <div class="traffic-light" id="downturnLight">
+                <div class="light red"></div>
+                <div class="light yellow"></div>
+                <div class="light green"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- High Inflation -->
+          <div class="scenario-card" style="border-top:3px solid var(--accent-orange)">
+            <div class="scenario-icon">📊</div>
+            <div class="scenario-name">High Inflation</div>
+            <div class="scenario-desc">8% inflation, real return drops significantly</div>
+            <div class="scenario-corpus" id="inflationCorpus">₹0</div>
+            <div class="scenario-diff" id="inflationDiff" style="color:var(--accent-orange)">0%</div>
+            <div style="margin-top:0.75rem">
+              <div style="font-size:0.75rem;color:var(--text-muted);margin-bottom:0.35rem">Risk Level:</div>
+              <div class="traffic-light" id="inflationLight">
+                <div class="light red"></div>
+                <div class="light yellow"></div>
+                <div class="light green"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Contribution Gap -->
+          <div class="scenario-card" style="border-top:3px solid var(--accent-yellow)">
+            <div class="scenario-icon">⏸️</div>
+            <div class="scenario-name">Contribution Gap</div>
+            <div class="scenario-desc">Stop contributing for 3 years mid-career</div>
+            <div class="scenario-corpus" id="gapCorpus">₹0</div>
+            <div class="scenario-diff" id="gapDiff" style="color:var(--accent-yellow)">0%</div>
+            <div style="margin-top:0.75rem">
+              <div style="font-size:0.75rem;color:var(--text-muted);margin-bottom:0.35rem">Risk Level:</div>
+              <div class="traffic-light" id="gapLight">
+                <div class="light red"></div>
+                <div class="light yellow"></div>
+                <div class="light green"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Chart -->
+        <div class="card" style="margin-bottom:1.5rem">
+          <h3 style="font-size:1rem;margin-bottom:1.25rem">📈 Normal vs Stress Scenarios Over Time</h3>
+          <div class="chart-container">
+            <canvas id="riskChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Special Scenarios Section -->
+        <div id="specialScenarios" class="card" style="margin-bottom:1.5rem">
+          <div class="card-header">
+            <h3 style="font-size:1rem">🔥 Special Historical Scenarios</h3>
+            <span class="badge badge-red">Extreme Events</span>
+          </div>
+          <div class="grid-2">
+            <!-- 2008 Crash -->
+            <div style="padding:1rem;background:var(--bg-secondary);border-radius:var(--radius-md)">
+              <div style="font-size:1.5rem;margin-bottom:0.5rem">📉</div>
+              <div style="font-weight:700;margin-bottom:0.25rem">2008-Style Financial Crisis</div>
+              <div style="font-size:0.8rem;color:var(--text-muted);margin-bottom:0.75rem">-30% in year 1, -20% in year 2, then recovery</div>
+              <div style="font-size:1.4rem;font-weight:800" id="crash2008Corpus">₹0</div>
+              <div id="crash2008Diff" style="font-size:0.9rem;font-weight:700;color:var(--accent-red)">0%</div>
+            </div>
+            <!-- Inflation Spike -->
+            <div style="padding:1rem;background:var(--bg-secondary);border-radius:var(--radius-md)">
+              <div style="font-size:1.5rem;margin-bottom:0.5rem">🔥</div>
+              <div style="font-weight:700;margin-bottom:0.25rem">Inflation Spike (15% for 3 yrs)</div>
+              <div style="font-size:0.8rem;color:var(--text-muted);margin-bottom:0.75rem">Real returns severely compressed for 3 years</div>
+              <div style="font-size:1.4rem;font-weight:800" id="inflationSpikeCorpus">₹0</div>
+              <div id="inflationSpikeDiff" style="font-size:0.9rem;font-weight:700;color:var(--accent-orange)">0%</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Key Takeaways -->
+        <div class="card">
+          <h3 style="font-size:1rem;margin-bottom:1rem">💡 Key Takeaways</h3>
+          <div style="display:flex;flex-direction:column;gap:0.75rem">
+            <div class="alert alert-info">
+              <span class="alert-icon">🛡️</span>
+              <span>NPS's lifecycle fund automatically reduces equity exposure as you age, providing natural protection against market shocks.</span>
+            </div>
+            <div class="alert alert-success">
+              <span class="alert-icon">💡</span>
+              <span>Even with severe market downturns, long-term investors (20+ years) historically recover and surpass previous corpus levels.</span>
+            </div>
+            <div class="alert alert-warning">
+              <span class="alert-icon">⚡</span>
+              <span>Contribution gaps have a lasting impact — staying invested consistently is one of the most powerful retirement strategies.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div style="display:flex;gap:1rem;flex-wrap:wrap;margin-top:1.5rem">
+          <a href="insights.html" class="btn btn-primary">View Insights →</a>
+          <a href="optimizer.html" class="btn btn-outline">Optimize Contributions →</a>
+        </div>
+      </div>
+
+      <!-- Empty State -->
+      <div id="riskEmptyState" style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4rem 2rem;text-align:center">
+        <div style="font-size:4rem;margin-bottom:1rem">⚡</div>
+        <h3>Run Your Risk Simulation</h3>
+        <p style="max-width:360px">Enter your details and click "Run All Simulations" to see how various market scenarios and life events affect your retirement corpus.</p>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-logo">🏛️ NPS <span class="text-teal">Saathi</span></div>
+      <p class="footer-copy">© 2026 NPS Saathi · PFRDA Hackathon 2026</p>
+    </div>
+  </footer>
+</div>
+
+<script src="js/utils.js"></script>
+<script src="js/main.js"></script>
+<script src="js/settings.js"></script>
+<script src="js/risk.js"></script>
+<script>
+  document.getElementById('riskForm').addEventListener('submit', function() {
+    document.getElementById('riskEmptyState').style.display = 'none';
+  });
+</script>
+</body>
+</html>

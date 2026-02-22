@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings — NPS Saathi</title>
+  <link rel="stylesheet" href="css/themes.css">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body class="settings-page">
+
+<!-- Navbar -->
+<nav class="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo">
+      <span class="logo-icon">🏛️</span>
+      <span>NPS <span class="text-teal">Saathi</span></span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="chat.html">Chat</a></li>
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="optimizer.html">Optimizer</a></li>
+      <li><a href="risk.html">Risk Sim</a></li>
+      <li><a href="insights.html">Insights</a></li>
+      <li><a href="settings.html">Settings</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle" title="Toggle theme">🌙</button>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">☰</button>
+    </div>
+  </div>
+</nav>
+
+<div class="page-wrapper">
+  <div class="page-header">
+    <div class="page-container">
+      <span class="page-header-icon">⚙️</span>
+      <h1 data-i18n="settings_title">Settings</h1>
+      <p>Customize your NPS Saathi experience — language, accessibility, and preferences</p>
+    </div>
+  </div>
+
+  <div class="page-container narrow">
+    <!-- Language Settings -->
+    <div class="card" style="margin-bottom:1.5rem">
+      <div class="card-header">
+        <h3 style="font-size:1.1rem">🌐 <span data-i18n="settings_language">Language Settings</span></h3>
+        <span class="badge badge-teal">3 Languages</span>
+      </div>
+      <p style="font-size:0.9rem;color:var(--text-muted);margin-bottom:1.25rem">
+        Choose your preferred language for NPS Saathi. Interface labels and navigation will update accordingly.
+      </p>
+      <div class="lang-options">
+        <div class="lang-option active" data-lang="en">
+          <span class="flag">🇬🇧</span>
+          <div class="lang-name">English</div>
+          <div class="lang-native">English</div>
+        </div>
+        <div class="lang-option" data-lang="hi">
+          <span class="flag">🇮🇳</span>
+          <div class="lang-name">Hindi</div>
+          <div class="lang-native">हिंदी</div>
+        </div>
+        <div class="lang-option" data-lang="mr">
+          <span class="flag">🇮🇳</span>
+          <div class="lang-name">Marathi</div>
+          <div class="lang-native">मराठी</div>
+        </div>
+      </div>
+      <div class="alert alert-info" style="margin-top:1.25rem">
+        <span class="alert-icon">ℹ️</span>
+        <span>This is a demo translation. Full multilingual support coming in v2.0.</span>
+      </div>
+    </div>
+
+    <!-- Display Settings -->
+    <div class="card" style="margin-bottom:1.5rem">
+      <div class="card-header">
+        <h3 style="font-size:1.1rem">🎨 <span data-i18n="settings_display">Display Settings</span></h3>
+      </div>
+
+      <!-- Font Size -->
+      <div class="form-group" style="margin-bottom:1.5rem">
+        <label class="form-label" data-i18n="settings_font_size">Font Size</label>
+        <div class="font-size-options">
+          <button class="font-size-btn" data-size="small" style="font-size:0.8rem">A</button>
+          <button class="font-size-btn active" data-size="medium" style="font-size:1rem">A</button>
+          <button class="font-size-btn" data-size="large" style="font-size:1.2rem">A</button>
+          <button class="font-size-btn" data-size="xlarge" style="font-size:1.4rem">A</button>
+        </div>
+        <div style="display:flex;gap:0.5rem;margin-top:0.35rem">
+          <span style="font-size:0.7rem;color:var(--text-muted)">Small</span>
+          <span style="font-size:0.7rem;color:var(--text-muted)">Medium</span>
+          <span style="font-size:0.7rem;color:var(--text-muted)">Large</span>
+          <span style="font-size:0.7rem;color:var(--text-muted)">Extra Large</span>
+        </div>
+      </div>
+
+      <!-- Theme -->
+      <div class="form-group" style="margin-bottom:1.5rem">
+        <label class="form-label">🌙 Color Theme</label>
+        <div style="display:flex;gap:0.75rem">
+          <button class="btn btn-secondary" onclick="document.getElementById('themeToggle').click()">
+            Toggle Light/Dark Mode
+          </button>
+        </div>
+      </div>
+
+      <!-- High Contrast -->
+      <div class="form-group" style="margin-bottom:1.25rem">
+        <label class="toggle-label">
+          <span class="toggle-switch">
+            <input type="checkbox" id="highContrastToggle">
+            <span class="toggle-slider"></span>
+          </span>
+          <div>
+            <span style="font-weight:600" data-i18n="settings_high_contrast">High Contrast Mode</span>
+            <div style="font-size:0.8rem;color:var(--text-muted)">Increases text contrast for better readability</div>
+          </div>
+        </label>
+      </div>
+
+      <!-- Reduced Motion -->
+      <div class="form-group">
+        <label class="toggle-label">
+          <span class="toggle-switch">
+            <input type="checkbox" id="reducedMotionToggle">
+            <span class="toggle-slider"></span>
+          </span>
+          <div>
+            <span style="font-weight:600" data-i18n="settings_reduced_motion">Reduced Motion</span>
+            <div style="font-size:0.8rem;color:var(--text-muted)">Minimizes animations and transitions</div>
+          </div>
+        </label>
+      </div>
+    </div>
+
+    <!-- Notification Settings -->
+    <div class="card" style="margin-bottom:1.5rem">
+      <div class="card-header">
+        <h3 style="font-size:1.1rem">🔔 <span data-i18n="settings_notifications">Notification Settings</span></h3>
+        <span class="badge badge-orange">Demo</span>
+      </div>
+      <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:1.25rem">
+        These are demonstration toggles for future notification features.
+      </p>
+
+      <div class="form-group" style="margin-bottom:1.25rem">
+        <label class="toggle-label">
+          <span class="toggle-switch">
+            <input type="checkbox" class="notif-toggle" id="monthlyReminder">
+            <span class="toggle-slider"></span>
+          </span>
+          <div>
+            <span style="font-weight:600">Monthly Contribution Reminder</span>
+            <div style="font-size:0.8rem;color:var(--text-muted)">Remind me to review NPS contributions monthly</div>
+          </div>
+        </label>
+      </div>
+
+      <div class="form-group" style="margin-bottom:1.25rem">
+        <label class="toggle-label">
+          <span class="toggle-switch">
+            <input type="checkbox" class="notif-toggle" id="weeklyTip">
+            <span class="toggle-slider"></span>
+          </span>
+          <div>
+            <span style="font-weight:600">Weekly Retirement Tip</span>
+            <div style="font-size:0.8rem;color:var(--text-muted)">Get a weekly tip to improve retirement readiness</div>
+          </div>
+        </label>
+      </div>
+
+      <div class="form-group">
+        <label class="toggle-label">
+          <span class="toggle-switch">
+            <input type="checkbox" class="notif-toggle" id="marketAlert">
+            <span class="toggle-slider"></span>
+          </span>
+          <div>
+            <span style="font-weight:600">Market Volatility Alerts</span>
+            <div style="font-size:0.8rem;color:var(--text-muted)">Notify when NPS equity returns deviate significantly</div>
+          </div>
+        </label>
+      </div>
+    </div>
+
+    <!-- Session Settings -->
+    <div class="card" style="margin-bottom:1.5rem">
+      <div class="card-header">
+        <h3 style="font-size:1.1rem">👤 <span data-i18n="settings_session">Session & Profile</span></h3>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="settingsName" data-i18n="settings_your_name">Your Name</label>
+        <div style="display:flex;gap:0.75rem">
+          <input type="text" class="form-control" id="settingsName" placeholder="Enter your name..." maxlength="50">
+          <button class="btn btn-teal" id="saveNameBtn" style="white-space:nowrap">Save Name</button>
+        </div>
+        <small style="font-size:0.75rem;color:var(--text-muted);margin-top:0.25rem;display:block">Used for personalized greetings across the app</small>
+      </div>
+
+      <div style="margin-top:1.5rem;padding-top:1.5rem;border-top:1px solid var(--border-color)">
+        <h4 style="font-size:0.9rem;margin-bottom:0.75rem;color:var(--accent-red)">⚠️ Danger Zone</h4>
+        <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:1rem">
+          Clearing session data will remove all your saved calculations, chat history, and preferences.
+        </p>
+        <button class="btn btn-danger" id="clearSessionBtn" data-i18n="settings_clear_session">
+          🗑️ Clear All Session Data
+        </button>
+      </div>
+    </div>
+
+    <!-- About This App -->
+    <div class="card-flat" style="padding:1.5rem;border-radius:var(--radius-lg);background:var(--bg-secondary)">
+      <h3 style="font-size:0.9rem;margin-bottom:0.75rem;color:var(--text-muted)">ℹ️ About</h3>
+      <div style="font-size:0.8rem;color:var(--text-muted)">
+        <strong style="color:var(--text-primary)">NPS Saathi v1.0</strong><br>
+        Built for PFRDA Hackathon 2026<br>
+        All calculations are performed locally in your browser.<br>
+        No personal data is transmitted to any server.
+        <br><br>
+        <a href="about.html" style="color:var(--accent-teal)">Learn more about how it works →</a>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-logo">🏛️ NPS <span class="text-teal">Saathi</span></div>
+      <p class="footer-copy">© 2026 NPS Saathi · PFRDA Hackathon 2026</p>
+    </div>
+  </footer>
+</div>
+
+<script src="js/utils.js"></script>
+<script src="js/main.js"></script>
+<script src="js/settings.js"></script>
+</body>
+</html>
